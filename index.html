@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prajwal Prakash H | ML &amp; MLOps Engineer</title>
+    <meta name="description" content="Prajwal Prakash H — ML &amp; MLOps engineer in Bengaluru. Production detection models, Kubernetes canary releases, and cloud-native apps." />
+    <meta property="og:title" content="Prajwal Prakash H | ML &amp; MLOps Engineer" />
+    <meta property="og:description" content="I take models from notebook to Kubernetes — detection systems, CI/CD, and full-stack apps." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #0B0C0A;
+            --surface: #141511;
+            --text: #E8E4D9;
+            --muted: #9A9588;
+            --line: #2A2C24;
+            --accent: #C8F542;
+            --ink: #0B0C0A;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'IBM Plex Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        a { color: inherit; text-decoration: none; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+        .skip-link {
+            position: absolute; left: 12px; top: -48px; z-index: 100000;
+            background: var(--accent); color: var(--ink); padding: 8px 14px; font-weight: 600;
+        }
+        .skip-link:focus { top: 12px; }
+
+        #intro {
+            position: fixed; inset: 0; z-index: 99999; overflow: hidden;
+            background: var(--bg);
+        }
+        .bar {
+            position: absolute; top: 0; height: 100%; width: 20%;
+            background: var(--accent);
+            transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
+            will-change: transform;
+        }
+        .bar:nth-child(1) { left: 0%; }
+        .bar:nth-child(2) { left: 20%; }
+        .bar:nth-child(3) { left: 40%; }
+        .bar:nth-child(4) { left: 60%; }
+        .bar:nth-child(5) { left: 80%; }
+        #intro-text {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(40px, 10vw, 88px);
+            font-weight: 800;
+            color: var(--ink);
+            z-index: 10;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        nav {
+            position: fixed; top: 0; width: 100%; height: 64px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 6vw;
+            z-index: 100;
+            background: color-mix(in srgb, var(--bg) 88%, transparent);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+        .nav-mark {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px; letter-spacing: 0.14em; color: var(--text);
+        }
+        .nav-links { display: flex; align-items: center; gap: 28px; }
+        nav a, .star {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px; letter-spacing: 0.08em;
+            color: var(--muted); text-transform: uppercase;
+            background: none; border: none; cursor: pointer;
+            transition: color 0.15s;
+        }
+        nav a:hover, nav a[aria-current="page"], .star:hover { color: var(--accent); }
+
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 48px;
+            align-items: end;
+            padding: 22vh 6vw 12vh;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+        .kicker {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px; letter-spacing: 0.16em;
+            color: var(--muted); text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(48px, 11vw, 132px);
+            font-weight: 800;
+            line-height: 0.86;
+            letter-spacing: -0.05em;
+            color: var(--text);
+        }
+        .hero h1 .last { display: block; font-size: 0.46em; letter-spacing: -0.03em; color: var(--muted); margin-top: 8px; }
+        .lede {
+            max-width: 36em;
+            font-size: clamp(16px, 1.5vw, 19px);
+            line-height: 1.65;
+            color: var(--muted);
+            margin: 28px 0 32px;
+        }
+        .lede em {
+            font-style: normal;
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .btn {
+            display: inline-flex; align-items: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+            padding: 12px 18px;
+        }
+        .btn-primary { background: var(--accent); color: var(--ink); font-weight: 500; }
+        .btn-primary:hover { filter: brightness(1.06); }
+        .btn-ghost { color: var(--text); border-bottom: 1px solid var(--line); padding-left: 0; padding-right: 0; }
+        .btn-ghost:hover { border-bottom-color: var(--accent); color: var(--accent); }
+
+        .hero-aside {
+            display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end;
+            padding-bottom: 12px;
+        }
+        .logo {
+            width: 120px; max-width: 28vw;
+        }
+
+        .wrap {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 6vw;
+        }
+        .section-head { padding: 12vh 0 48px; }
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 800; letter-spacing: -0.03em;
+            margin-bottom: 10px;
+        }
+        .section-sub {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px; color: var(--muted); letter-spacing: 0.08em;
+        }
+
+        .case {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px 56px;
+            align-items: center;
+            min-height: 88vh;
+            padding: 8vh 0;
+            border-top: 1px solid var(--line);
+            color: inherit;
+        }
+        .case.reverse { grid-template-columns: 0.8fr 1.2fr; }
+        .case.reverse .case-media { order: 2; }
+        .case-index {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: clamp(48px, 8vw, 88px);
+            font-weight: 400;
+            color: var(--accent);
+            line-height: 1;
+            letter-spacing: -0.06em;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .case-media {
+            overflow: hidden;
+            background: var(--surface);
+            position: relative;
+        }
+        .case-media img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            display: block;
+            transform: scale(1.02);
+            transition: transform 0.5s ease;
+        }
+        .case:hover .case-media img { transform: scale(1.06); }
+        .case-copy h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(26px, 3.2vw, 40px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            margin-bottom: 16px;
+        }
+        .case-copy p {
+            font-size: 16px; line-height: 1.65; color: var(--muted);
+            margin-bottom: 20px; max-width: 38em;
+        }
+        .tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 22px; }
+        .tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px; letter-spacing: 0.06em;
+            color: var(--muted); text-transform: uppercase;
+        }
+        .card-link {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+            color: var(--text);
+            border-bottom: 1px solid var(--accent);
+            padding-bottom: 2px;
+        }
+        .case:hover .card-link { color: var(--accent); }
+
+        .band { padding: 10vh 0 14vh; border-top: 1px solid var(--line); }
+        .exp-item { display: grid; grid-template-columns: 180px 1fr; gap: 32px; margin-bottom: 48px; }
+        .exp-meta {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px; color: var(--muted); letter-spacing: 0.06em; line-height: 1.6;
+        }
+        .exp-content h3 { font-size: 22px; font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 4px; }
+        .exp-content .company { color: var(--accent); font-family: 'IBM Plex Mono', monospace; font-size: 12px; margin-bottom: 12px; }
+        .exp-content li { font-size: 15px; color: var(--muted); margin-bottom: 6px; list-style: none; padding-left: 14px; position: relative; }
+        .exp-content li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 1px; background: var(--accent); }
+
+        .skill-group { margin-bottom: 28px; }
+        .skill-group h3 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+            color: var(--accent); margin-bottom: 10px;
+        }
+        .skill-group p { font-size: 16px; color: var(--muted); line-height: 1.7; }
+
+        .site-footer {
+            padding: 16vh 6vw 10vh;
+            border-top: 1px solid var(--line);
+            max-width: 1440px; margin: 0 auto;
+        }
+        .site-footer .label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+            color: var(--muted); margin-bottom: 16px;
+        }
+        .mail {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(28px, 5vw, 64px);
+            font-weight: 800; letter-spacing: -0.04em;
+            line-height: 1.05;
+            word-break: break-word;
+        }
+        .mail:hover { color: var(--accent); }
+        .foot-meta {
+            margin-top: 28px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px; color: var(--muted); line-height: 2;
+        }
+        .foot-meta a:hover { color: var(--accent); }
+
+        .falling-star {
+            position: fixed; top: -20px; color: var(--accent);
+            font-size: 18px; pointer-events: none; z-index: 9999;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .bar, #intro-text, .case-media img, .falling-star { transition: none; animation: none; }
+            .falling-star { display: none; }
+            .case:hover .case-media img { transform: none; }
+        }
+        @media (max-width: 900px) {
+            .hero, .case, .case.reverse, .exp-item {
+                grid-template-columns: 1fr;
+            }
+            .case.reverse .case-media { order: 0; }
+            .hero { min-height: auto; padding: 120px 6vw 72px; gap: 32px; }
+            .hero-aside { align-items: flex-start; }
+            .case { min-height: 0; padding: 56px 0; }
+            nav { padding: 0 5vw; }
+            .nav-links { gap: 14px; }
+        }
+        @media (max-width: 640px) {
+            .nav-mark { display: none; }
+            nav a, .star { font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#home">Skip to content</a>
+
+    <div id="intro" hidden>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div id="intro-text">Hello</div>
+    </div>
+
+    <nav>
+        <a class="nav-mark" href="index.html" aria-current="page">PPH / 26</a>
+        <div class="nav-links">
+            <a href="#highlights">Work</a>
+            <a href="about.html">About</a>
+            <button type="button" class="star" id="starBtn" aria-label="Celebrate">*</button>
+            <a href="Prajwal_Prakash_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div>
+            <p class="kicker">ML / MLOps · Bengaluru</p>
+            <h1>PRAJWAL<span class="last">Prakash H</span></h1>
+            <p class="lede">
+                I take models from notebook to Kubernetes — detection systems, canary releases, and full-stack apps. Looking for roles where <em>production</em> reliability matters as much as model quality.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#highlights">View work</a>
+                <a class="btn btn-ghost" href="Prajwal_Prakash_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+                <a class="btn btn-ghost" href="mailto:prakashhprajwal@gmail.com">Email</a>
+            </div>
+        </div>
+        <aside class="hero-aside">
+            <img src="image.png" alt="" class="logo" width="120" height="120" />
+        </aside>
+    </header>
+
+    <div class="wrap">
+        <section id="highlights">
+            <div class="section-head">
+                <h2 class="section-title">Featured work</h2>
+                <p class="section-sub">01 — 03 · Selected systems with public code</p>
+            </div>
+
+            <a class="case" href="https://github.com/prajwalprajup/Network-Guard" target="_blank" rel="noopener noreferrer">
+                <div class="case-media">
+                    <img src="thumbs/thumb-network-guard.png" width="960" height="600" alt="Anomaly detection dashboard with network traffic chart and flagged spikes" />
+                </div>
+                <div class="case-copy">
+                    <span class="case-index">01</span>
+                    <h3>Real-time anomaly detection</h3>
+                    <p>Network traffic model in TensorFlow and PyTorch for proactive threat flagging. Aimed at 90%+ detection on the evaluation set — repo has the pipeline.</p>
+                    <div class="tags">
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">PyTorch</span>
+                        <span class="tag">MLOps</span>
+                        <span class="tag">Security</span>
+                    </div>
+                    <span class="card-link">GitHub · Network-Guard</span>
+                </div>
+            </a>
+
+            <a class="case reverse" href="https://github.com/prajwalprajup/Kubernetes-Based-Canary-Deployment-with-K3s-and-Istio" target="_blank" rel="noopener noreferrer">
+                <div class="case-media">
+                    <img src="thumbs/thumb-canary.png" width="960" height="600" alt="Canary release diagram with 90/10 traffic split and deploy pipeline" />
+                </div>
+                <div class="case-copy">
+                    <span class="case-index">02</span>
+                    <h3>Kubernetes canary with Istio</h3>
+                    <p>Canary path on K3s and Istio so a bad build hits a slice of traffic, not 100%. GitHub Actions automates the rollout; faster rollback versus a full redeploy.</p>
+                    <div class="tags">
+                        <span class="tag">Kubernetes</span>
+                        <span class="tag">Istio</span>
+                        <span class="tag">Actions</span>
+                        <span class="tag">K3s</span>
+                    </div>
+                    <span class="card-link">GitHub · Canary deployment</span>
+                </div>
+            </a>
+
+            <a class="case" href="https://github.com/prajwalprajup/hospital-" target="_blank" rel="noopener noreferrer">
+                <div class="case-media">
+                    <img src="thumbs/thumb-hospital.png" width="960" height="600" alt="Hospital management dashboard with appointments, census, and visit table" />
+                </div>
+                <div class="case-copy">
+                    <span class="case-index">03</span>
+                    <h3>Hospital management system</h3>
+                    <p>Laravel 11 HMS with Tailwind, Alpine.js, Spatie RBAC, analytics, and reporting. Platform work next to the ML track — load-time work targeted ~30% vs the prior stack.</p>
+                    <div class="tags">
+                        <span class="tag">Laravel</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">Tailwind</span>
+                        <span class="tag">Full-stack</span>
+                    </div>
+                    <span class="card-link">GitHub · hospital-</span>
+                </div>
+            </a>
+        </section>
+
+        <section class="band" id="experience">
+            <div class="section-head" style="padding-top: 0;">
+                <h2 class="section-title">Experience</h2>
+                <p class="section-sub">Udupi Web Solutions · two internships</p>
+            </div>
+            <div class="exp-item">
+                <p class="exp-meta">Feb 2026 – May 2026<br />Mangaluru</p>
+                <div class="exp-content">
+                    <h3>Software Development Intern</h3>
+                    <div class="company">Udupi Web Solutions</div>
+                    <ul>
+                        <li>Shipped 5+ responsive web modules used by the product team</li>
+                        <li>Owned API integration, database work, and debugging across those modules</li>
+                        <li>Closed 20+ bug tickets with direct reporting to leadership</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="exp-item">
+                <p class="exp-meta">Aug 2025 – Sep 2025<br />Mangaluru</p>
+                <div class="exp-content">
+                    <h3>DevOps Intern</h3>
+                    <div class="company">Udupi Web Solutions</div>
+                    <ul>
+                        <li>Managed AWS EC2 and S3 — cut environment setup time by about 20%</li>
+                        <li>Built Jenkins and GitHub Actions pipelines — deployments about 30% faster</li>
+                        <li>Deployed 10+ containerized services with Docker and Kubernetes</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="band" id="skills" style="padding-top: 0;">
+            <div class="section-head" style="padding-top: 0;">
+                <h2 class="section-title">Skills</h2>
+                <p class="section-sub">Used in the work above</p>
+            </div>
+            <div class="skill-group">
+                <h3>Development</h3>
+                <p>Python · JavaScript · SQL · Laravel · Flask · Django · MongoDB</p>
+            </div>
+            <div class="skill-group">
+                <h3>AI &amp; ML</h3>
+                <p>TensorFlow · PyTorch · Scikit-learn · MLOps</p>
+            </div>
+            <div class="skill-group">
+                <h3>DevOps &amp; cloud</h3>
+                <p>Docker · Kubernetes · AWS (EC2, S3) · Jenkins · GitHub Actions · Terraform · Istio</p>
+            </div>
+        </section>
+    </div>
+
+    <footer class="site-footer" id="contact-strip">
+        <p class="label">Available for ML / MLOps roles</p>
+        <a class="mail" href="mailto:prakashhprajwal@gmail.com">prakashhprajwal<br />@gmail.com</a>
+        <p class="foot-meta">
+            <a href="https://github.com/prajwalprajup" target="_blank" rel="noopener noreferrer">github.com/prajwalprajup</a><br />
+            <a href="https://linkedin.com/in/prajwal-prakash-h" target="_blank" rel="noopener noreferrer">linkedin.com/in/prajwal-prakash-h</a>
+        </p>
+    </footer>
+
+    <script>
+        async function runIntro() {
+            const intro = document.getElementById('intro');
+            const text  = document.getElementById('intro-text');
+            const bars  = document.querySelectorAll('.bar');
+            const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+            const greetings = ["Hello", "ನಮಸ್ಕಾರ", "नमस्ते", "hola!"];
+
+            intro.hidden = false;
+            await sleep(200);
+            for (let i = 0; i < greetings.length; i++) {
+                text.style.opacity = '0';
+                await sleep(40);
+                text.textContent = greetings[i];
+                text.style.opacity = '1';
+                await sleep(90);
+            }
+            text.style.opacity = '0';
+            await sleep(120);
+            bars.forEach((bar, i) => {
+                setTimeout(() => { bar.style.transform = 'translateY(-100%)'; }, i * 70);
+            });
+            await sleep(520);
+            intro.remove();
+        }
+
+        const introEl = document.getElementById('intro');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (sessionStorage.getItem('introPlayed') || reduceMotion) {
+            if (introEl) introEl.remove();
+        } else {
+            runIntro();
+            sessionStorage.setItem('introPlayed', 'true');
+        }
+
+        document.getElementById('starBtn').addEventListener('click', () => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            for (let i = 0; i < 40; i++) {
+                const star = document.createElement('div');
+                star.className = 'falling-star';
+                star.setAttribute('aria-hidden', 'true');
+                star.textContent = '*';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.fontSize = (12 + Math.random() * 20) + 'px';
+                star.style.animationDuration = (2.2 + Math.random() * 2.8) + 's';
+                document.body.appendChild(star);
+                setTimeout(() => star.remove(), 5500);
+            }
+        });
+    </script>
+</body>
+</html>

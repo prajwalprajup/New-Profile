@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | Prajwal Prakash H</title>
+    <meta name="description" content="Contact Prajwal Prakash H — email, LinkedIn, and GitHub." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #0B0C0A;
+            --text: #E8E4D9;
+            --muted: #9A9588;
+            --line: #2A2C24;
+            --accent: #C8F542;
+            --ink: #0B0C0A;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); font-family: 'IBM Plex Sans', sans-serif; min-height: 100vh; }
+        a { color: inherit; text-decoration: none; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+        nav {
+            position: fixed; top: 0; width: 100%; height: 64px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 6vw; z-index: 100;
+            background: color-mix(in srgb, var(--bg) 88%, transparent);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+        .nav-mark { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; }
+        .nav-links { display: flex; gap: 28px; }
+        nav a {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--muted);
+        }
+        nav a:hover, nav a[aria-current="page"] { color: var(--accent); }
+
+        .page {
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: center;
+            padding: 22vh 6vw 12vh;
+            max-width: 1440px; margin: 0 auto;
+        }
+        .kicker {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+            color: var(--muted); margin-bottom: 20px;
+        }
+        .mail {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(32px, 7vw, 80px);
+            font-weight: 800; letter-spacing: -0.045em; line-height: 0.95;
+            margin-bottom: 28px;
+        }
+        .mail:hover { color: var(--accent); }
+        .bio { max-width: 36em; color: var(--muted); font-size: 16px; line-height: 1.7; margin-bottom: 36px; }
+        .paths {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px; color: var(--muted); line-height: 2.1;
+        }
+        .paths a:hover { color: var(--accent); }
+
+        @media (max-width: 640px) {
+            .nav-mark { display: none; }
+            .nav-links { gap: 14px; }
+            nav a { font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="nav-mark" href="index.html">PPH / 26</a>
+        <div class="nav-links">
+            <a href="index.html#highlights">Work</a>
+            <a href="about.html">About</a>
+            <a href="Prajwal_Prakash_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+            <a href="contact.html" aria-current="page">Contact</a>
+        </div>
+    </nav>
+
+    <main class="page">
+        <p class="kicker">Bengaluru · ML / MLOps</p>
+        <a class="mail" href="mailto:prakashhprajwal@gmail.com">prakashhprajwal<br />@gmail.com</a>
+        <p class="bio">Email is fastest. I read every note about roles, collaborations, and production ML problems.</p>
+        <p class="paths">
+            <a href="https://github.com/prajwalprajup" target="_blank" rel="noopener noreferrer">github.com/prajwalprajup</a><br />
+            <a href="https://linkedin.com/in/prajwal-prakash-h" target="_blank" rel="noopener noreferrer">linkedin.com/in/prajwal-prakash-h</a>
+        </p>
+    </main>
+</body>
+</html>
