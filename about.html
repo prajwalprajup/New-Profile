@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About | Prajwal Prakash H</title>
-    <meta name="description" content="Prajwal is an AI &amp; Machine Learning engineer focused on MLOps and cloud-native systems — from training models to production." />
+    <meta name="description"
+        content="Prajwal is an AI &amp; Machine Learning engineer focused on MLOps and cloud-native systems — from training models to production." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet" />
     <style>
         :root {
             --bg: #0B0C0A;
@@ -17,62 +21,127 @@
             --accent: #C8F542;
             --ink: #0B0C0A;
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: var(--bg); color: var(--text); font-family: 'IBM Plex Sans', sans-serif; min-height: 100vh; }
-        a { color: inherit; text-decoration: none; }
-        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'IBM Plex Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
 
         nav {
-            position: fixed; top: 0; width: 100%; height: 64px;
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 0 6vw; z-index: 100;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 6vw;
+            z-index: 100;
             background: color-mix(in srgb, var(--bg) 88%, transparent);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--line);
         }
-        .nav-mark { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; }
-        .nav-links { display: flex; gap: 28px; }
+
+        .nav-mark {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.14em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
         nav a {
             font-family: 'IBM Plex Mono', monospace;
-            font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
             color: var(--muted);
         }
-        nav a:hover, nav a[aria-current="page"] { color: var(--accent); }
+
+        nav a:hover,
+        nav a[aria-current="page"] {
+            color: var(--accent);
+        }
 
         .page {
-            max-width: 720px; margin: 0 auto;
+            max-width: 720px;
+            margin: 0 auto;
             padding: 22vh 6vw 16vh;
         }
+
         .kicker {
             font-family: 'IBM Plex Mono', monospace;
-            font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
-            color: var(--muted); margin-bottom: 16px;
+            font-size: 12px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 16px;
         }
+
         h1 {
             font-family: 'Syne', sans-serif;
             font-size: clamp(40px, 8vw, 72px);
-            font-weight: 800; letter-spacing: -0.04em; line-height: 0.95;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 0.95;
             margin-bottom: 36px;
         }
+
         .about-text {
-            font-size: 17px; color: var(--muted); line-height: 1.75; margin-bottom: 18px;
+            font-size: 17px;
+            color: var(--muted);
+            line-height: 1.75;
+            margin-bottom: 18px;
         }
-        .stamp { width: 88px; margin-top: 40px; }
+
+        .stamp {
+            width: 88px;
+            margin-top: 40px;
+        }
 
         @media (max-width: 640px) {
-            .nav-mark { display: none; }
-            .nav-links { gap: 14px; }
-            nav a { font-size: 11px; }
+            .nav-mark {
+                display: none;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
         }
     </style>
 </head>
+
 <body>
     <nav>
         <a class="nav-mark" href="index.html">PPH / 26</a>
         <div class="nav-links">
             <a href="index.html#highlights">Work</a>
             <a href="about.html" aria-current="page">About</a>
-            <a href="Prajwal_Prakash_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
             <a href="contact.html">Contact</a>
         </div>
     </nav>
@@ -81,15 +150,24 @@
         <p class="kicker">AI &amp; Machine Learning</p>
         <h1>About</h1>
         <p class="about-text">
-            I’m Prajwal, an AI &amp; Machine Learning engineer who enjoys working across the full stack — from training models to the cloud infrastructure that puts them into production. My focus sits at the intersection of MLOps and cloud-native engineering: building systems that don’t just work in a notebook, but scale, deploy, and stay reliable in the real world.
+            I’m Prajwal, an AI &amp; Machine Learning engineer who enjoys working across the full stack — from training
+            models to the cloud infrastructure that puts them into production. My focus sits at the intersection of
+            MLOps and cloud-native engineering: building systems that don’t just work in a notebook, but scale, deploy,
+            and stay reliable in the real world.
         </p>
         <p class="about-text">
-            I’ve built a real-time ML anomaly detection system for network security, architected a zero-downtime canary deployment pipeline using Kubernetes and Istio, and developed a full-stack Hospital Management System with role-based access control and live analytics dashboards. Alongside that, I’ve worked hands-on with AWS, Docker, Jenkins, and GitHub Actions — reducing deployment time by 30% and improving system uptime by 15% during my DevOps internship at Udupi Web Solutions.
+            I’ve built a real-time ML anomaly detection system for network security, architected a zero-downtime canary
+            deployment pipeline using Kubernetes and Istio, and developed a full-stack Hospital Management System with
+            role-based access control and live analytics dashboards. Alongside that, I’ve worked hands-on with AWS,
+            Docker, Jenkins, and GitHub Actions — reducing deployment time by 30% and improving system uptime by 15%
+            during my DevOps internship at Udupi Web Solutions.
         </p>
         <p class="about-text">
-            I’m currently pursuing my B.E. in Artificial Intelligence &amp; Machine Learning, and I’m always looking for the next hard problem to build my way through.
+            I recently graduated in 2026 with my B.E. in Artificial Intelligence &amp; Machine Learning, and I’m always
+            looking for the next hard problem to build my way through.
         </p>
         <img src="image.png" alt="" class="stamp" width="88" height="88" />
     </main>
 </body>
+
 </html>
